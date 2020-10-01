@@ -18,3 +18,5 @@ The idea is to automate all the steps we follow when a new project arrives, this
 The project follows this general structure
 
 
+
+
