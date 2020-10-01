@@ -16,6 +16,12 @@ Some of this start automatically when the system turns on but some need to be ac
 
 The only component that is NEEDED for the application to work from the previous ones is our MongoDB instance.
 
+
+***
+
+***
+
+
 Now, how do we actually start the Orchestrator? We need 2 screens or consoles running the following (From within VM_Orchestrator folder).  
 Remember to add `pipenv run` at te beginning if using `pipenv`
 
@@ -24,3 +30,6 @@ Remember to add `pipenv run` at te beginning if using `pipenv`
 
 ### Celery
 `celery -A VM_Orchestrator worker -B --loglevel=warning -f logfile -Q slow_queue,fast_queue,acunetix_queue,burp_queue`
+***
+
+***
