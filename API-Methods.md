@@ -1,0 +1,1 @@
+Some of the processes within the application work in an API-like way. We will give examples of each method in this section
