@@ -71,3 +71,31 @@ vuln_to_add = {
 }
 ```
 
+# Synchronization
+The application updates itself but, if we need the sync to happen on demand, we need to "force it".
+
+## POST /update_elasticsearch/
+`{}`
+
+This will sync our local mongo database with our elasticsearch instance. Mainly used for dashboards.  
+The following collections will be synchronized:
+- resources
+- web_vulnerabilities
+- infra_vulnerabilities
+- code_vulnerabilities
+
+## POST /update_elasticsearch_logs/
+`{}`  
+
+This will sync our 'logs' collection. This collection contains information on whats going on inside the application. Things such as resources found, vulnerabilities found and some other notifications.  
+Only the collection `logs` will synchronize.
+
+## POST /sync_redmine/
+`{}`
+
+This call is going to check the state of our local database in comparisson to our redmine instance.  
+This does not mean that the ONLY way to update Redmine is with this method because each vulnerability is uploaded when found so the case in which a vulnerability is present locally but not on our ticketing app should never occur.
+
+The use cases are the following
+- We have added a redmine issue by hand and we want it to appear in our local database and elasticsearch instance
+- We have modified an existing redmine issue (ex: Severity change) and we want the local database and dashboards to be updated
