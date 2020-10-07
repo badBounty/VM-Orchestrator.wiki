@@ -28,7 +28,7 @@ We will use httprobe
 
 `sudo pip3 install pipenv`  
 
-`git clone https://github.com/badBounty/VM-Orchestrator.git --recurse-submodules`  
+`git clone -b vm-devops https://github.com/badBounty/VM-Orchestrator.git --recurse-submodules`  
 `cd VM-Orchestrator/`  
 `pipenv install -r requirements.txt`  
 `pipenv install -r VM_Orchestrator/VM_OrchestratorApp/src/scanning/tools/CORScanner/requirements.txt`  
@@ -62,19 +62,8 @@ Mongo settings within `settings.json` can be kept as they are, we just need to c
 
 ***
 
-## Elasticsearch
-`curl -L -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-amd64.deb`  
-`sudo dpkg -i elasticsearch-7.8.0-amd64.deb`  
-`rm elasticsearch-7.8.0-amd64.deb`  
-IF we need to serve it to an IP, enter `etc/elasticsearch/elasticsearch.yml` and modify host
-
-***
-
-## Kibana
-We need jdk 11 for it to run  
-`curl -L -O https://artifacts.elastic.co/downloads/kibana/kibana-7.8.0-linux-x86_64.tar.gz`  
-`tar xzvf kibana-7.8.0-linux-x86_64.tar.gz`  
-`rm kibana-7.8.0-linux-x86_64.tar.gz`  
+## Elasticsearch and Kibana
+Use `bash.sh` inside Resources folder  
 
 ***
 
